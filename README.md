@@ -9,10 +9,6 @@ automata, compatibility, and inferred-type optimality.
 This repository formalizes the theory behind [**A Type System for Communication-Safe Hardware Design**](https://arxiv.org/abs/2610.26599), accepted to [POPL 2027](https://popl27.sigplan.org/details/POPL-2027-popl-research-papers/56/A-Type-System-for-Communication-Safe-Hardware-Design).
 The implementation and runnable examples are in the [Pact compiler repository](https://github.com/AnvilHDL/pact).
 
-> For artifact reviewers, [Updates since submission](Update.md) summarizes the main updates relative to the submitted paper.
-
-This mechanization is part of the POPL 2027 artifact, archived on Zenodo: [10.5281/zenodo.23301148](https://doi.org/10.5281/zenodo.23301148).
-
 ## Results
 
 [PactSafety](Anvilpp/PactSafety.lean) proves inference/checking soundness,
