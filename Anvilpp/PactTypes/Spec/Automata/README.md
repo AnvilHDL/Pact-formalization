@@ -14,6 +14,7 @@
 | `BuildParallelAutomaton` | Product, survivor-entry, survivor-continuation, and done edges |
 | `BuildRecursionAutomatonDefs` | Recursion header and backedges |
 | `BuildOfferAutomataDefs` | Exclusive and conjunctive offers |
+| `BuildAtomicConjunctiveOffer` | Conjunctive offer compilation with one residual per nonempty subset of branch indices |
 | `SequenceMenuLemmas` | Menu aggregation from a chosen state |
 
 Public edges are resolved visible edges. Variable markers are construction

@@ -39,6 +39,13 @@ continuation's menu when the left can optimistically complete before a clock.
 That completion test does not depend on alphabet membership. These conventions
 are shared by the process semantics, type semantics, and compiler.
 
+When an exclusive offer takes its default, the step is silent and its current
+offers include every declared branch head. A conjunctive offer communicates
+all immediately enabled heads in one step and advertises all declared heads.
+The enabled continuations run in parallel with optional singleton offers for
+the other heads. Receives substitute their payloads in their continuations.
+The firing step removes the advertised heads from the residual's future menu.
+
 See [PactSemantics.lean](Anvilpp/PactSemantics.lean) and
 [type offers](Anvilpp/PactTypes/Spec/Syntax/PactTypeFutureOffersDefs.lean).
 

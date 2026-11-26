@@ -168,7 +168,7 @@ mutual
         env.WellFormed alphabet ∧ env.clock = false ∧
           TypeNoImmediateBranch env branches ∧ TypeResolved env branches →
         TypeOffers env (.xoffer alphabet elseType branches) TypeLabel.silent
-          elseType ∅
+          elseType (typeBranchActions branches ∩ alphabet.actions)
           (typeFutureOffers (.xoffer alphabet elseType branches) \
             typeBranchActions branches)
     | xoffer_wait (env : TypeEnvironment) (alphabet : PactTypeAlphabet)
@@ -182,12 +182,15 @@ mutual
     | offer_some (env : TypeEnvironment) (alphabet : PactTypeAlphabet)
         (elseType : PactType)
         (branches : List (BareMessage × PactType))
-        (enabled : BareMessage × PactType) :
-        env.WellFormed alphabet ∧ enabled ∈ branches ∧ TypeBranchEnabled env enabled →
-        TypeOffers env (.offer alphabet elseType branches) TypeLabel.silent
-          (parallelTypeBranchesSelecting alphabet enabled branches) ∅
-          (typeFutureOffers
-            (parallelTypeBranchesSelecting alphabet enabled branches))
+        (enabled : Finset Nat) :
+        env.WellFormed alphabet ∧ enabled.Nonempty ∧
+          typeEnabledBranches env branches = enabled →
+        TypeOffers env (.offer alphabet elseType branches)
+          (typeBranchBatchLabel branches enabled)
+          (parallelTypeBranchesFiring alphabet enabled branches)
+          (typeBranchActions branches ∩ alphabet.actions)
+          (typeFutureOffers (parallelTypeBranchesFiring alphabet enabled branches) \
+            (typeBranchActions branches ∩ alphabet.actions))
     | offer_else (env : TypeEnvironment) (alphabet : PactTypeAlphabet)
         (elseType : PactType)
         (branches : List (BareMessage × PactType)) :
