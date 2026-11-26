@@ -1,9 +1,13 @@
 # Pact Theory
 
+[![arXiv](https://img.shields.io/badge/arXiv-2610.26599-b31b1b.svg)](https://arxiv.org/abs/2610.26599)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23301148.svg)](https://doi.org/10.5281/zenodo.23301148)
 
 Lean definitions and proofs for Pact processes, inferred types, constructor
 automata, compatibility, and inferred-type optimality.
+
+This repository formalizes the theory behind [**A Type System for Communication-Safe Hardware Design**](https://arxiv.org/abs/2610.26599), accepted to [POPL 2027](https://popl27.sigplan.org/details/POPL-2027-popl-research-papers/56/A-Type-System-for-Communication-Safe-Hardware-Design).
+The implementation and runnable examples are in the [Pact compiler repository](https://github.com/AnvilHDL/pact).
 
 > For artifact reviewers, [Updates since submission](Update.md) summarizes the main updates relative to the submitted paper.
 
